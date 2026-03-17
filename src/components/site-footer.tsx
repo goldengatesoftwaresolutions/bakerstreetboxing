@@ -34,7 +34,7 @@ export function SiteFooter() {
           <div>
             <p className="eyebrow">Contact</p>
             <div className="footer-links">
-              <a href="tel:+442012345678">+44 (20) 1234 5678</a>
+              <a href="tel:+14153858623">+1 (415) 385-8623</a>
               <a href="mailto:hello@bakerstreetboxing.com">
                 hello@bakerstreetboxing.com
               </a>

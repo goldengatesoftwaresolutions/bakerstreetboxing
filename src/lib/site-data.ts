@@ -106,27 +106,27 @@ export const products = [
     name: "Gym Hoodie",
     description:
       "Heavyweight fleece hoodie with Baker Street Boxing chest print. Built for warm-ups and post-training recovery.",
-    price: "£58",
+    price: "$58",
   },
   {
     category: "Training gear",
     name: "Hand Wrap Set",
     description:
       "Durable 4.5m wraps in gym colors with thumb loop and stretch cotton blend for daily use.",
-    price: "£14",
+    price: "$14",
   },
   {
     category: "Merch",
     name: "Corner Tee",
     description:
       "Soft training tee cut for movement with a subtle back print inspired by old-school fight posters.",
-    price: "£28",
+    price: "$28",
   },
   {
     category: "Gift",
     name: "3-Class Trial Pack",
     description:
       "A great starter pack for anyone new to boxing who wants coaching, sweat, and a feel for the gym culture.",
-    price: "£45",
+    price: "$45",
   },
 ];

@@ -31,7 +31,8 @@ export default function ContactPage() {
               </a>
             </p>
             <p>
-              <strong>Phone:</strong> <a href="tel:+442012345678">+44 (20) 1234 5678</a>
+              <strong>Phone:</strong>{" "}
+              <a href="tel:+14153858623">+1 (415) 385-8623</a>
             </p>
           </article>
 
