@@ -1,13 +1,14 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #090909;
+  --surface: #121212;
+  --surface-alt: #17181c;
+  --foreground: #f5f2eb;
+  --muted: #b4aea4;
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #cf3d26;
+  --accent-soft: rgba(207, 61, 38, 0.14);
+  --highlight: #f0c15d;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
 html,
@@ -19,9 +20,19 @@ body {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-image:
+    radial-gradient(circle at top left, rgba(240, 193, 93, 0.1), transparent 28%),
+    radial-gradient(circle at top right, rgba(207, 61, 38, 0.14), transparent 26%);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.display-font {
+  font-family: var(--font-unifraktur-maguntia), serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 * {
@@ -35,8 +46,537 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+ul {
+  list-style: none;
+}
+
+main {
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.site-shell {
+  min-height: 100vh;
+}
+
+.content-grid {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(18px);
+  background: rgba(9, 9, 9, 0.82);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header-inner,
+.site-footer-inner {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-badge {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--highlight), var(--accent));
+  color: #090909;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: lowercase;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.brand-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+}
+
+.brand-subtitle,
+.site-footer p,
+.site-footer li,
+.card p,
+.lede,
+.page-copy,
+.detail-list li,
+.schedule-table td,
+.shop-meta,
+.contact-card p {
+  color: var(--muted);
+}
+
+.brand-subtitle {
+  font-size: 0.85rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  padding: 0.65rem 0.9rem;
+  border-radius: 999px;
+  color: var(--foreground);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.button:hover,
+.button:focus-visible,
+.link-card:hover,
+.link-card:focus-visible {
+  background: var(--accent-soft);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.hero,
+.page-section {
+  padding: 4.5rem 0;
+}
+
+.hero {
+  padding-top: 5.5rem;
+}
+
+.hero-grid,
+.split-grid,
+.contact-grid,
+.site-footer-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero-grid,
+.split-grid,
+.contact-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.hero h1,
+.page-intro h1,
+.section-heading h2,
+.split-grid h2 {
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+  font-family: var(--font-unifraktur-maguntia), serif;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.section-heading h2,
+.split-grid h2,
+.page-intro h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.eyebrow,
+.card-kicker,
+.panel-label,
+.table-label {
+  display: inline-flex;
+  margin-bottom: 0.85rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--highlight);
+}
+
+.lede {
+  max-width: 60ch;
+  margin-top: 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.compact {
+  max-width: 52ch;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.85rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.button-secondary {
+  background: transparent;
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.feature-panel,
+.card,
+.link-card,
+.schedule-wrapper,
+.contact-card,
+.shop-banner {
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  box-shadow: var(--shadow);
+}
+
+.feature-panel {
+  padding: 1.5rem;
+}
+
+.stack-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+.stack-list li {
+  display: grid;
+  gap: 0.2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.stack-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.stack-list span {
+  color: var(--muted);
+}
+
+.stack-list strong {
+  font-size: 1.1rem;
+}
+
+.section-heading {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.section-heading .eyebrow,
+.page-intro .eyebrow,
+.hero .eyebrow,
+.split-grid .eyebrow {
+  margin-bottom: 0.4rem;
+}
+
+.card-grid,
+.link-card-grid,
+.site-footer-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.card-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.compact-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card,
+.contact-card,
+.shop-banner {
+  padding: 1.5rem;
+}
+
+.card h3,
+.contact-card h2,
+.contact-card h3,
+.shop-banner h2,
+.page-copy h2,
+.page-copy h3,
+.instructor-card h3 {
+  font-size: 1.35rem;
+  margin-top: 0.7rem;
+}
+
+.card p,
+.page-copy,
+.detail-list li,
+.schedule-table td,
+.shop-meta,
+.contact-card p {
+  line-height: 1.7;
+}
+
+.section-accent {
+  background: rgba(255, 255, 255, 0.02);
+  border-block: 1px solid var(--border);
+}
+
+.link-card-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.35rem;
+}
+
+.price-tag {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--highlight);
+}
+
+.page-intro {
+  padding: 4.25rem 0 2rem;
+}
+
+.page-copy-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.page-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.detail-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.detail-list strong {
+  color: var(--foreground);
+}
+
+.instructor-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pill-list li {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--foreground);
+  font-size: 0.92rem;
+}
+
+.schedule-wrapper {
+  overflow: hidden;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 1rem 1.1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.schedule-table thead th {
+  color: var(--foreground);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.schedule-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.contact-grid {
+  align-items: stretch;
+}
+
+.contact-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.contact-card a {
+  color: var(--foreground);
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.shop-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.site-footer {
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.site-footer-inner {
+  padding: 2rem 0 2.5rem;
+}
+
+.site-footer-grid {
+  grid-template-columns: 1.5fr 1fr 1fr;
+  align-items: start;
+}
+
+.footer-links {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.footer-note {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .hero-grid,
+  .split-grid,
+  .page-copy-grid,
+  .contact-grid,
+  .shop-grid,
+  .site-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-grid,
+  .compact-grid,
+  .link-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero,
+  .page-section,
+  .page-intro {
+    padding: 3.25rem 0;
+  }
+
+  .hero {
+    padding-top: 4rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .schedule-table,
+  .schedule-table thead,
+  .schedule-table tbody,
+  .schedule-table th,
+  .schedule-table td,
+  .schedule-table tr {
+    display: block;
+  }
+
+  .schedule-table thead {
+    display: none;
+  }
+
+  .schedule-table tr {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .schedule-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .schedule-table td {
+    padding: 0.35rem 0;
+    border: 0;
+  }
+
+  .schedule-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--highlight);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 }
